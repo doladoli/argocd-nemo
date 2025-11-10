@@ -1,0 +1,13 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: app-legacy
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`mynemo.kube.rhm`) && PathPrefix(`/`)
+      kind: Rule
+      services:
+        - name: app-legacy
+          port: 80

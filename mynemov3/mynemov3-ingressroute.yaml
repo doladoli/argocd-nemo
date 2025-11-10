@@ -1,0 +1,15 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: php-api-ingress
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`mynemo.kube.rhm`) && PathPrefix(`/mynemov3`)
+      kind: Rule
+      middlewares:
+        - name: strip-mynemov3
+      services:
+        - name: app-mynemov3
+          port: 80

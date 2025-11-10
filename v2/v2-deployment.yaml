@@ -1,0 +1,35 @@
+# php-multi.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-legacy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app-legacy
+  template:
+    metadata:
+      labels:
+        app: app-legacy
+    spec:
+      initContainers:
+        - name: clone-codeigniter
+          image: alpine/git
+          command: ["git", "clone", "--depth", "1", "https://github.com/doladoli/test.git", "/var/www/html"]
+          volumeMounts:
+            - name: html
+              mountPath: /var/www/html
+      containers:
+        - name: php
+          image: php:8.1-apache
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: html
+              mountPath: /var/www/html
+      volumes:
+        - name: html
+          emptyDir: {}
+
+---

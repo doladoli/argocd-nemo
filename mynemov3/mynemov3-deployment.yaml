@@ -1,0 +1,36 @@
+# app-mynemov3.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-mynemov3
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app-mynemov3
+  template:
+    metadata:
+      labels:
+        app: app-mynemov3
+    spec:
+      initContainers:
+        - name: clone-codeigniter
+          image: alpine/git
+          # command: ["git", "clone", "--depth", "1", "https://github.com/doladoli/fishnemo-v3.git", "/var/www/html"]
+          command: ["git", "clone", "--depth", "1", "https://github.com/bcit-ci/CodeIgniter.git", "/var/www/html"]
+          volumeMounts:
+            - name: html
+              mountPath: /var/www/html
+      containers:
+        - name: php
+          image: php:8.1-apache
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: html
+              mountPath: /var/www/html
+      volumes:
+        - name: html
+          emptyDir: {}
+
+---
